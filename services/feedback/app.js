@@ -29,6 +29,15 @@ function chaveValida(req) {
   return esperada.length >= 16 && enviada.length === esperada.length && timingSafeEqual(enviada, esperada);
 }
 
+// Só diz se cada credencial existe; nunca o valor
+const diagnostico = (req) => ({
+  ambiente: process.env.VERCEL_ENV,
+  commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7),
+  BLOB_STORE_ID: !!process.env.BLOB_STORE_ID,
+  BLOB_READ_WRITE_TOKEN: !!process.env.BLOB_READ_WRITE_TOKEN,
+  oidc: !!(req.header("x-vercel-oidc-token") || process.env.VERCEL_OIDC_TOKEN)
+});
+
 export function criarApp({ put, list, get }) {
   const app = new Hono();
   app.use(async (c, next) => { await next(); c.header("Cache-Control", "no-store"); });
@@ -67,7 +76,7 @@ export function criarApp({ put, list, get }) {
       registro.foto = f.pathname;
       await put(`${base}.json`, JSON.stringify(registro), { access: ACESSO, contentType: "application/json", addRandomSuffix: false });
     } catch (e) {
-      console.error("feedback put", e);
+      console.error("feedback put", e, diagnostico(c.req));
       return c.json({ erro: "Não foi possível salvar." }, 500);
     }
     return c.json({ ok: true });
