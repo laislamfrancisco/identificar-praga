@@ -15,19 +15,44 @@ jobs:
   aprender:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      APP_URL: ${{ inputs.url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Conferir chave, armazenamento e fotos
+        id: conferir
+        env:
+          FEEDBACK_ADMIN_KEY: ${{ secrets.FEEDBACK_ADMIN_KEY }}
+        run: |
+          erro() { echo "::error::$1"; exit 1; }
+          [ -n "$FEEDBACK_ADMIN_KEY" ] || erro "Falta o secret FEEDBACK_ADMIN_KEY no GitHub: Settings > Secrets and variables > Actions > New repository secret."
+          codigo=$(curl -sS -m 60 -o resposta.json -w '%{http_code}' -H "Authorization: Bearer $FEEDBACK_ADMIN_KEY" "${APP_URL%/}/api/feedback") || erro "Sem resposta de $APP_URL. Confira o campo url."
+          case "$codigo" in
+            200) ;;
+            401) erro "Chave recusada. FEEDBACK_ADMIN_KEY precisa ser igual no GitHub e na Vercel, com 16 caracteres ou mais. Depois de mudar na Vercel, faça Redeploy." ;;
+            500) erro "O app não consegue ler o Vercel Blob. Confira BLOB_READ_WRITE_TOKEN na Vercel e faça Redeploy." ;;
+            *) erro "Resposta inesperada ($codigo) de $APP_URL/api/feedback." ;;
+          esac
+          total=$(grep -o '"total":[0-9]*' resposta.json | cut -d: -f2)
+          rm resposta.json
+          [ -n "$total" ] || erro "O endereço $APP_URL não respondeu como o app Pragas da Cana."
+          echo "total=$total" >> "$GITHUB_OUTPUT"
+          if [ "$total" -lt 10 ]; then echo "::notice::Há $total confirmações; são necessárias pelo menos 10. Nada foi alterado."; fi
+      - uses: actions/checkout@v7
+        if: steps.conferir.outputs.total >= 10
+      - uses: actions/setup-python@v7
+        if: steps.conferir.outputs.total >= 10
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: services/aprendizado/requirements.txt
       - run: pip install -r services/aprendizado/requirements.txt
+        if: steps.conferir.outputs.total >= 10
       - run: python services/aprendizado/aprender.py --aprender --url "$APP_URL"
+        if: steps.conferir.outputs.total >= 10
         env:
-          APP_URL: ${{ inputs.url }}
           FEEDBACK_ADMIN_KEY: ${{ secrets.FEEDBACK_ADMIN_KEY }}
       - name: Abrir pull request se o modelo melhorou
+        if: steps.conferir.outputs.total >= 10
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
