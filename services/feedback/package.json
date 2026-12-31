@@ -1,0 +1,12 @@
+{
+  "name": "identificarpraga-feedback",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "hono": "^4.0.0"
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B5574">
+  <meta name="description" content="Identifique por foto e aprenda a reconhecer pragas e doenças da cana-de-açúcar, direto no navegador.">
+  <title>Pragas da Cana</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-in">
+      <div class="marca">
+        <img src="icons/icon.svg" alt="" width="32" height="32">
+        <div>
+          <h1>Pragas da Cana</h1>
+          <span id="prStatus">Iniciando...</span>
+        </div>
+      </div>
+      <button class="btn-instalar" id="btnInstalar" type="button" hidden>Instalar</button>
+    </div>
+  </header>
+
+  <nav class="abas" aria-label="Seções">
+    <a href="#identificar">Identificar</a>
+    <a href="#aprender">Aprender</a>
+  </nav>
+
+  <main class="pr-app" id="pgIdentificar">
+    <!-- Modelo: download / progresso -->
+    <section class="card" id="prModeloBox" hidden>
+      <div class="pr-modelo"><span>Modelo</span><b id="prModeloInfo">—</b></div>
+      <div class="pr-barra" id="prBarra"><i></i></div>
+      <div id="prBaixar" hidden>
+        <p class="m">Na primeira vez o modelo (~85 MB) é baixado e guardado no aparelho. Depois o app funciona sem internet. Prefira Wi‑Fi.</p>
+        <button class="btn pri full" type="button" id="btnBaixar">Baixar modelo</button>
+      </div>
+    </section>
+
+    <!-- Foto -->
+    <section class="card foto-card">
+      <div class="pr-foto" id="prFoto">
+        <div class="pr-foto-vazio">
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          <p>Tire uma foto do inseto, da folha ou do colmo da cana. Chegue perto, centralize e foque bem.</p>
+        </div>
+      </div>
+      <div class="pr-acoes">
+        <label class="btn pri" for="prCamera">Tirar foto</label>
+        <label class="btn" for="prGaleria">Galeria</label>
+        <input id="prCamera"  class="vis-oculto" type="file" accept="image/*" capture="environment">
+        <input id="prGaleria" class="vis-oculto" type="file" accept="image/*">
+      </div>
+    </section>
+
+    <!-- Resultado -->
+    <section class="card side" id="prResultadoCard">
+      <h2 class="card-tit">Resultado</h2>
+      <div class="pr-resultado" id="prResultado"><p class="m">Aguardando foto.</p></div>
+    </section>
+
+    <p class="rodape">Apoio à decisão. Confirme com um engenheiro agrônomo antes de aplicar qualquer produto. O app só reconhece os alvos da aba Aprender.</p>
+  </main>
+
+  <main class="pr-app" id="pgAprender" hidden>
+    <section class="card">
+      <h2 class="card-tit">Guia da cana</h2>
+      <label class="vis-oculto" for="guBusca">Buscar no guia</label>
+      <input class="campo" id="guBusca" type="search" placeholder="Buscar por nome ou sintoma">
+      <div class="filtros" id="guFiltros" role="group" aria-label="Filtrar por tipo">
+        <button type="button" data-tipo="" aria-pressed="true">Todos</button>
+        <button type="button" data-tipo="praga" aria-pressed="false">Pragas</button>
+        <button type="button" data-tipo="doença" aria-pressed="false">Doenças</button>
+        <button type="button" data-tipo="benéfico" aria-pressed="false">Inimigos naturais</button>
+      </div>
+      <p class="m" id="guTotal" role="status">Carregando...</p>
+    </section>
+    <div class="guia" id="guLista"></div>
+    <p class="rodape">Conteúdo introdutório. Níveis de controle e produtos registrados variam por região: consulte um engenheiro agrônomo.</p>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="pragas.js"></script>
+  <script src="guia.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

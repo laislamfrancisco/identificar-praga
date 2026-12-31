@@ -1,0 +1,322 @@
+[
+  {
+    "id": "broca-da-cana", "nome": "Broca-da-cana", "cientifico": "Diatraea saccharalis", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Lepidoptera Crambidae Diatraea saccharalis", "a photo of Diatraea saccharalis", "a photo of a sugarcane borer caterpillar inside a tunnel in a sugarcane stalk", "a photo of a cream caterpillar with brown spots boring into a cane stem"],
+    "guia": {
+      "reconhecer": "Lagarta creme com pontos marrons e cabeça escura, dentro do colmo. A mariposa é cor de palha. Procure orifícios e serragem nos entrenós.",
+      "danos": "Galerias no colmo, coração morto em cana nova, brotação lateral e quebra. Os furos abrem caminho para a podridão-vermelha, que reduz o açúcar.",
+      "quando": "O ano todo, com mais gerações nos meses quentes e úmidos.",
+      "manejo": "Monitore a população e o índice de intensidade de infestação. O controle biológico com Cotesia flavipes (larvas) e Trichogramma galloi (ovos) é a base; variedades menos suscetíveis ajudam."
+    }
+  },
+  {
+    "id": "broca-gigante", "nome": "Broca-gigante", "cientifico": "Telchin licus", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Lepidoptera Castniidae Telchin licus", "a photo of Telchin licus", "a photo of a large dark castniid moth with white and orange bands on the wings", "a photo of a very large white caterpillar in the base of a sugarcane stalk"],
+    "guia": {
+      "reconhecer": "Lagarta branca muito maior que a broca comum, na base do colmo e no rizoma. O adulto é uma mariposa grande e escura, com faixas claras, que voa de dia.",
+      "danos": "Destrói a base da touceira, causa coração morto e falhas na soqueira.",
+      "quando": "Fique atento o ano todo; a lagarta permanece protegida dentro da touceira.",
+      "manejo": "Evite levar mudas de áreas infestadas. Catação de lagartas e pupas, coleta de adultos e eliminação das touceiras atacadas na reforma."
+    }
+  },
+  {
+    "id": "cigarrinha-das-raizes", "nome": "Cigarrinha-das-raízes", "cientifico": "Mahanarva fimbriolata", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Hemiptera Cercopidae Mahanarva fimbriolata", "a photo of Mahanarva fimbriolata", "a photo of white spittle foam at the base of a sugarcane plant", "a photo of a red and black spittlebug on a sugarcane leaf"],
+    "guia": {
+      "reconhecer": "Espuma branca na base da touceira, junto às raízes, com ninfas dentro. O adulto é avermelhado ou escuro, com faixas nas asas.",
+      "danos": "As ninfas sugam as raízes e os adultos injetam toxinas nas folhas, que amarelam e secam (queima da cana). Reduz produtividade e açúcar.",
+      "quando": "Período chuvoso e quente. A palha da colheita sem queima mantém a umidade e favorece a praga.",
+      "manejo": "Conte ninfas e adultos por metro de sulco a partir do início das chuvas. O fungo Metarhizium anisopliae é o principal controle biológico; afastar a palha da linha também ajuda."
+    }
+  },
+  {
+    "id": "cigarrinha-da-folha", "nome": "Cigarrinha-da-folha", "cientifico": "Mahanarva posticata", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Hemiptera Cercopidae Mahanarva posticata", "a photo of Mahanarva posticata", "a photo of a brown spittlebug on a sugarcane leaf sheath"],
+    "guia": {
+      "reconhecer": "Parecida com a cigarrinha-das-raízes, mas a espuma com ninfas fica nas bainhas e no cartucho, na parte aérea.",
+      "danos": "Manchas amareladas que evoluem para estrias secas nas folhas.",
+      "quando": "Meses chuvosos; mais relatada no Nordeste.",
+      "manejo": "Monitore a parte aérea e preserve inimigos naturais. O Metarhizium anisopliae é usado no controle biológico."
+    }
+  },
+  {
+    "id": "bicudo-da-cana", "nome": "Bicudo-da-cana", "cientifico": "Sphenophorus levis", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Coleoptera Curculionidae Sphenophorus levis", "a photo of Sphenophorus levis", "a photo of a brown billbug weevil with a long snout", "a photo of a legless white weevil grub in the base of a sugarcane stalk"],
+    "guia": {
+      "reconhecer": "Besouro marrom com bico curvo e manchas escuras no dorso; finge de morto ao ser tocado. A larva é branca, sem pernas, com cabeça marrom, dentro do rizoma.",
+      "danos": "Galerias com serragem fina na base, perfilhos secos que se soltam com facilidade e falhas na soqueira.",
+      "quando": "Larvas mais comuns nos meses secos; adultos mais ativos nos meses quentes e úmidos.",
+      "manejo": "Mudas sadias são essenciais, pois o adulto voa pouco e se espalha pelo transporte de material. Destrua a soqueira infestada na reforma, faça rotação e monitore com iscas de tolete."
+    }
+  },
+  {
+    "id": "migdolus", "nome": "Migdolus", "cientifico": "Migdolus fryanus", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Coleoptera Vesperidae Migdolus fryanus", "a photo of Migdolus fryanus", "a photo of a dark brown beetle with large mandibles on soil", "a photo of a white beetle grub deep in the soil near roots"],
+    "guia": {
+      "reconhecer": "Besouro escuro com mandíbulas fortes; o macho voa e a fêmea não. As larvas são branco-leitosas e vivem fundo no solo.",
+      "danos": "Larvas destroem raízes e rizomas, causando seca em reboleiras e morte da soqueira.",
+      "quando": "Revoadas de machos nas primeiras chuvas da primavera; danos mais visíveis na seca.",
+      "manejo": "Mapeie as reboleiras, monitore os machos com armadilhas de feromônio e concentre as ações no preparo do solo durante a reforma."
+    }
+  },
+  {
+    "id": "cupim", "nome": "Cupim-subterrâneo", "cientifico": "Heterotermes tenuis", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Blattodea Rhinotermitidae Heterotermes tenuis", "a photo of Heterotermes tenuis", "a photo of pale termites in soil", "a photo of termites feeding on a sugarcane stalk"],
+    "guia": {
+      "reconhecer": "Insetos pequenos e claros em grupo, dentro de toletes, rizomas ou da palha, com túneis de terra.",
+      "danos": "Atacam os toletes plantados e as raízes, causando falhas na brotação e menor longevidade do canavial.",
+      "quando": "O ano todo; mais críticos no plantio e na seca.",
+      "manejo": "Amostre o solo e as touceiras antes da reforma e use iscas atrativas para mapear focos. Nem todo cupim é praga: identifique a espécie antes de controlar."
+    }
+  },
+  {
+    "id": "formiga-sauva", "nome": "Formiga-saúva", "cientifico": "Atta spp.", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Hymenoptera Formicidae Atta", "a photo of Atta", "a photo of leafcutter ants carrying pieces of leaf", "a photo of a leafcutter ant nest mound of loose soil"],
+    "guia": {
+      "reconhecer": "Formigas avermelhadas com três pares de espinhos no dorso, em trilhas carregando pedaços de folha. Ninhos com montes de terra solta.",
+      "danos": "Desfolha intensa, principalmente em cana nova e na rebrota.",
+      "quando": "O ano todo; as revoadas ocorrem no início das chuvas.",
+      "manejo": "Localize os formigueiros antes do plantio e logo após o corte. Iscas granuladas devem ser usadas em tempo seco, junto às trilhas e nunca sobre os olheiros."
+    }
+  },
+  {
+    "id": "pulgao-amarelo", "nome": "Pulgão-amarelo", "cientifico": "Sipha flava", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Hemiptera Aphididae Sipha flava", "a photo of Sipha flava", "a photo of small bright yellow aphids on a grass leaf"],
+    "guia": {
+      "reconhecer": "Pulgões amarelo-vivos, com pelos curtos, em colônias na face inferior das folhas.",
+      "danos": "As folhas ficam amarelas a avermelhadas e secam. Pode transmitir o vírus do mosaico.",
+      "quando": "Períodos secos e cana jovem.",
+      "manejo": "Preserve joaninhas, crisopídeos e tesourinhas, que costumam controlar a população. Acompanhe os focos na bordadura."
+    }
+  },
+  {
+    "id": "pulgao-da-cana", "nome": "Pulgão-da-cana", "cientifico": "Melanaphis sacchari", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Hemiptera Aphididae Melanaphis sacchari", "a photo of Melanaphis sacchari", "a photo of a dense colony of pale gray aphids on the underside of a leaf with honeydew"],
+    "guia": {
+      "reconhecer": "Pulgões claros, de amarelo-pálido a cinza, em grandes colônias sob as folhas, que ficam meladas.",
+      "danos": "Suga a seiva, favorece a fumagina e transmite o vírus do amarelecimento foliar.",
+      "quando": "Mais comum em períodos secos e quentes.",
+      "manejo": "Use mudas sadias e preserve os inimigos naturais. Verifique sorgo próximo, que também é hospedeiro."
+    }
+  },
+  {
+    "id": "lagarta-elasmo", "nome": "Lagarta-elasmo", "cientifico": "Elasmopalpus lignosellus", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Lepidoptera Pyralidae Elasmopalpus lignosellus", "a photo of Elasmopalpus lignosellus", "a photo of a small greenish caterpillar with purple bands at the base of a young plant"],
+    "guia": {
+      "reconhecer": "Lagarta pequena, verde-azulada com faixas arroxeadas, muito ágil. Faz um abrigo de terra e teia ligado à base do broto.",
+      "danos": "Perfura o broto junto ao solo e causa coração morto em cana nova.",
+      "quando": "Estiagem, solos arenosos e após queima.",
+      "manejo": "Manter a palha e a umidade do solo reduz o ataque. Inspecione a brotação nas primeiras semanas."
+    }
+  },
+  {
+    "id": "lagarta-do-cartucho", "nome": "Lagarta-do-cartucho", "cientifico": "Spodoptera frugiperda", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Lepidoptera Noctuidae Spodoptera frugiperda", "a photo of Spodoptera frugiperda", "a photo of a fall armyworm caterpillar feeding in a leaf whorl"],
+    "guia": {
+      "reconhecer": "Lagarta parda com um Y invertido claro na cabeça e quatro pontos escuros em quadrado no fim do corpo.",
+      "danos": "Folhas raspadas e cartucho perfurado, com fezes visíveis. Afeta mais a cana jovem.",
+      "quando": "Início do desenvolvimento, sobretudo perto de milho e sorgo.",
+      "manejo": "Monitore a cana nova. A planta costuma se recuperar da desfolha; preserve tesourinhas e parasitoides."
+    }
+  },
+  {
+    "id": "curuquere-dos-capinzais", "nome": "Curuquerê-dos-capinzais", "cientifico": "Mocis latipes", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Lepidoptera Erebidae Mocis latipes", "a photo of Mocis latipes", "a photo of a striped looper caterpillar on a grass leaf"],
+    "guia": {
+      "reconhecer": "Lagarta com listras longitudinais amareladas e escuras, que anda como mede-palmo.",
+      "danos": "Come as folhas da borda para dentro e, em surtos, deixa só a nervura central.",
+      "quando": "Surtos no período chuvoso, muitas vezes vindos de pastagens vizinhas.",
+      "manejo": "Vistorie as bordaduras junto a pastos. Inimigos naturais e Bacillus thuringiensis ajudam contra lagartas pequenas."
+    }
+  },
+  {
+    "id": "cochonilha-rosada", "nome": "Cochonilha-rosada", "cientifico": "Saccharicoccus sacchari", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Hemiptera Pseudococcidae Saccharicoccus sacchari", "a photo of Saccharicoccus sacchari", "a photo of pink mealybugs with white wax on a sugarcane stalk node"],
+    "guia": {
+      "reconhecer": "Insetos rosados, ovais, cobertos de cera branca, agrupados nos nós sob a bainha. Quase sempre há formigas por perto.",
+      "danos": "Suga a seiva e produz melado, que favorece a fumagina. Pode prejudicar a brotação das mudas.",
+      "quando": "O ano todo, protegida sob as bainhas.",
+      "manejo": "Use mudas limpas e, se preciso, faça a despalha. Raramente exige controle em área comercial."
+    }
+  },
+  {
+    "id": "coro", "nome": "Coró (pão-de-galinha)", "cientifico": "Scarabaeidae (larvas)", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Coleoptera Scarabaeidae Phyllophaga", "a photo of a Scarabaeidae larva", "a photo of a white C-shaped beetle grub in soil", "a photo of Phyllophaga"],
+    "guia": {
+      "reconhecer": "Larva branca em forma de C, com três pares de pernas e cabeça marrom, no solo. O adulto é um besouro robusto.",
+      "danos": "Come as raízes; a planta amarela, murcha e tomba, geralmente em reboleiras.",
+      "quando": "Larvas no período chuvoso; adultos voam no início das chuvas.",
+      "manejo": "Abra trincheiras para amostrar antes do plantio. O preparo do solo expõe as larvas a aves e ao sol. Alguns corós são apenas decompositores."
+    }
+  },
+  {
+    "id": "percevejo-castanho", "nome": "Percevejo-castanho", "cientifico": "Scaptocoris castanea", "tipo": "praga",
+    "frases": ["a photo of Animalia Arthropoda Insecta Hemiptera Cydnidae Scaptocoris castanea", "a photo of Scaptocoris castanea", "a photo of a brown burrower bug in soil near roots"],
+    "guia": {
+      "reconhecer": "Percevejo marrom de pernas escavadoras, junto às raízes. Ao revolver o solo, há cheiro forte característico.",
+      "danos": "Suga as raízes e causa amarelecimento e baixo crescimento em reboleiras.",
+      "quando": "Mais perto da superfície no período chuvoso; aprofunda-se na seca.",
+      "manejo": "Mapeie as reboleiras e cuide da fertilidade e do preparo do solo. O controle é difícil: procure orientação técnica."
+    }
+  },
+  {
+    "id": "ferrugem-marrom", "nome": "Ferrugem-marrom", "cientifico": "Puccinia melanocephala", "tipo": "doença",
+    "frases": ["a photo of Puccinia melanocephala", "a sugarcane leaf with dark reddish-brown elongated rust pustules", "sugarcane leaf covered with brown rust"],
+    "guia": {
+      "reconhecer": "Pústulas alongadas marrom-escuras, mais comuns na face inferior, que soltam pó cor de ferrugem ao passar o dedo.",
+      "danos": "Reduz a área verde da folha e o crescimento em variedades suscetíveis.",
+      "quando": "Clima ameno e úmido, principalmente em plantas jovens.",
+      "manejo": "O uso de variedades resistentes é a medida principal. Evite concentrar a área em uma única variedade."
+    }
+  },
+  {
+    "id": "ferrugem-alaranjada", "nome": "Ferrugem-alaranjada", "cientifico": "Puccinia kuehnii", "tipo": "doença",
+    "frases": ["a photo of Puccinia kuehnii", "a sugarcane leaf with bright orange rust pustules", "sugarcane leaf with small orange spots grouped near the leaf base"],
+    "guia": {
+      "reconhecer": "Pústulas alaranjadas, mais claras que as da ferrugem-marrom, muitas vezes agrupadas perto da base da folha.",
+      "danos": "Perda de área foliar também em plantas adultas, com queda de produção.",
+      "quando": "Verão e outono quentes e úmidos.",
+      "manejo": "Substitua variedades suscetíveis por resistentes. Confirme em laboratório: as duas ferrugens são facilmente confundidas."
+    }
+  },
+  {
+    "id": "carvao", "nome": "Carvão", "cientifico": "Sporisorium scitamineum", "tipo": "doença",
+    "frases": ["a photo of Sporisorium scitamineum", "a sugarcane plant with a long black whip-like structure emerging from the top", "black powdery smut whip on sugarcane"],
+    "guia": {
+      "reconhecer": "Chicote preto, longo e curvo, saindo da ponta da planta e coberto por pó escuro.",
+      "danos": "Colmos finos, excesso de perfilhos com aspecto de capim e grande perda em variedades suscetíveis.",
+      "quando": "Mais visível em períodos quentes e secos e em soqueiras.",
+      "manejo": "Variedades resistentes, mudas sadias e tratamento térmico. Arranque as touceiras doentes ensacando o chicote antes, para não espalhar os esporos."
+    }
+  },
+  {
+    "id": "podridao-vermelha", "nome": "Podridão-vermelha", "cientifico": "Colletotrichum falcatum", "tipo": "doença",
+    "frases": ["a photo of Colletotrichum falcatum", "a split sugarcane stalk with red rotten internal tissue and white patches", "a sugarcane leaf midrib with red lesions"],
+    "guia": {
+      "reconhecer": "Colmo aberto com interior avermelhado e manchas brancas transversais. Na folha, lesões vermelhas na nervura central.",
+      "danos": "Inverte a sacarose e reduz a qualidade industrial. Está associada aos furos da broca.",
+      "quando": "Colmos maduros, sobretudo com umidade e ataque de broca.",
+      "manejo": "Controle a broca-da-cana, use variedades tolerantes e mudas sadias e evite atrasar a colheita."
+    }
+  },
+  {
+    "id": "podridao-abacaxi", "nome": "Podridão-abacaxi", "cientifico": "Thielaviopsis paradoxa", "tipo": "doença",
+    "frases": ["a photo of Thielaviopsis paradoxa", "a cut sugarcane seed piece with black rotten core"],
+    "guia": {
+      "reconhecer": "Tolete plantado com interior avermelhado que depois escurece e fica oco. No início, cheiro de abacaxi maduro.",
+      "danos": "Os toletes apodrecem antes de brotar, com falhas no plantio.",
+      "quando": "Plantio em solo frio, encharcado ou muito seco, quando a brotação é lenta.",
+      "manejo": "Plante em época favorável à brotação rápida, com toletes de boa qualidade e profundidade adequada. Avalie o tratamento de mudas com um agrônomo."
+    }
+  },
+  {
+    "id": "mosaico", "nome": "Mosaico", "cientifico": "Sugarcane mosaic virus (SCMV)", "tipo": "doença",
+    "frases": ["a sugarcane leaf with mosaic pattern of light green and dark green patches", "sugarcane leaf with pale yellow-green mottling caused by mosaic virus"],
+    "guia": {
+      "reconhecer": "Manchas verde-claras e verde-escuras alternadas, mais nítidas na base das folhas novas, contra a luz.",
+      "danos": "Menor crescimento e perfilhamento em variedades suscetíveis.",
+      "quando": "Mais visível em cana jovem. É espalhado por mudas infectadas e pulgões.",
+      "manejo": "Variedades resistentes, viveiro sadio e eliminação das plantas doentes. Não existe tratamento curativo no campo."
+    }
+  },
+  {
+    "id": "amarelecimento-foliar", "nome": "Amarelecimento-foliar (amarelinho)", "cientifico": "Sugarcane yellow leaf virus (ScYLV)", "tipo": "doença",
+    "frases": ["a sugarcane leaf with bright yellow midrib", "sugarcane leaves turning yellow along the midrib from the tip"],
+    "guia": {
+      "reconhecer": "Nervura central amarelo-intensa na face inferior, avançando para a lâmina e secando a partir da ponta.",
+      "danos": "Acúmulo de açúcar nas folhas e menor crescimento dos colmos.",
+      "quando": "Fim do ciclo e períodos de estresse. É transmitido pelo pulgão-da-cana.",
+      "manejo": "Mudas sadias e variedades tolerantes. Falta de nutrientes e seca causam sintoma parecido: confirme em laboratório."
+    }
+  },
+  {
+    "id": "escaldadura", "nome": "Escaldadura-das-folhas", "cientifico": "Xanthomonas albilineans", "tipo": "doença",
+    "frases": ["a sugarcane leaf with a narrow white pencil line streak parallel to the veins", "sugarcane plant with scalded white bleached leaves"],
+    "guia": {
+      "reconhecer": "Risca branca fina e reta, ao longo da folha até a bainha. Em casos graves, folhas queimadas e brotação lateral.",
+      "danos": "Morte de colmos e falhas na soqueira. A planta pode ficar infectada sem sintomas.",
+      "quando": "Sintomas aumentam após estresse, como a seca.",
+      "manejo": "Variedades resistentes, mudas sadias e desinfecção de facões e colhedoras."
+    }
+  },
+  {
+    "id": "estria-vermelha", "nome": "Estria-vermelha", "cientifico": "Acidovorax avenae", "tipo": "doença",
+    "frases": ["a sugarcane leaf with long narrow dark red streaks", "sugarcane top rot with red stripes on young leaves"],
+    "guia": {
+      "reconhecer": "Estrias finas e vermelhas, paralelas às nervuras. Pode haver podridão do topo com cheiro forte.",
+      "danos": "Morte do ponteiro nos casos graves.",
+      "quando": "Clima quente e muito úmido, em solos férteis.",
+      "manejo": "Use variedades resistentes e evite excesso de nitrogênio."
+    }
+  },
+  {
+    "id": "mancha-anelar", "nome": "Mancha-anelar", "cientifico": "Leptosphaeria sacchari", "tipo": "doença",
+    "frases": ["a sugarcane leaf with oval straw-colored spots with reddish-brown borders", "ring spot lesions on an old sugarcane leaf"],
+    "guia": {
+      "reconhecer": "Manchas ovais com centro cor de palha e borda marrom-avermelhada, principalmente em folhas velhas.",
+      "danos": "Normalmente têm pouco efeito na produção.",
+      "quando": "Períodos quentes e úmidos.",
+      "manejo": "Em geral não requer controle específico. Variedades muito atacadas podem ser substituídas."
+    }
+  },
+  {
+    "id": "pokkah-boeng", "nome": "Pokkah boeng", "cientifico": "Fusarium spp.", "tipo": "doença",
+    "frases": ["a sugarcane plant with twisted wrinkled deformed top leaves", "sugarcane young leaves chlorotic at the base and crumpled"],
+    "guia": {
+      "reconhecer": "Folhas novas enrugadas, torcidas e amareladas na base. O colmo pode ter cortes em forma de escada.",
+      "danos": "Deformação do topo; a planta costuma se recuperar, mas o ponteiro pode morrer.",
+      "quando": "Crescimento rápido em períodos quentes e chuvosos.",
+      "manejo": "Evite variedades muito suscetíveis. Na maioria dos casos, basta acompanhar a recuperação."
+    }
+  },
+  {
+    "id": "cotesia", "nome": "Vespinha Cotesia", "cientifico": "Cotesia flavipes", "tipo": "benéfico",
+    "frases": ["a photo of Animalia Arthropoda Insecta Hymenoptera Braconidae Cotesia flavipes", "a photo of Cotesia flavipes", "a photo of a tiny parasitoid wasp", "a photo of a cluster of small white silk cocoons next to a caterpillar"],
+    "guia": {
+      "reconhecer": "Vespa preta minúscula, de poucos milímetros. O sinal mais fácil é a massa de casulos brancos ao lado da lagarta da broca.",
+      "danos": "Não causa danos: parasita as larvas da broca-da-cana.",
+      "quando": "Presente onde há broca ou após liberações.",
+      "manejo": "Preserve. Evite inseticidas de amplo espectro perto das liberações."
+    }
+  },
+  {
+    "id": "joaninha", "nome": "Joaninha", "cientifico": "Coccinellidae", "tipo": "benéfico",
+    "frases": ["a photo of Animalia Arthropoda Insecta Coleoptera Coccinellidae", "a photo of Coccinellidae", "a photo of a ladybird beetle"],
+    "guia": {
+      "reconhecer": "Besouro pequeno e arredondado, geralmente colorido com pintas. A larva é alongada e escura.",
+      "danos": "Não causa danos: adultos e larvas comem pulgões e cochonilhas.",
+      "quando": "Aparece junto às colônias de pulgões.",
+      "manejo": "Preserve. Sua presença pode dispensar o controle de pulgões."
+    }
+  },
+  {
+    "id": "crisopideo", "nome": "Crisopídeo (bicho-lixeiro)", "cientifico": "Chrysopidae", "tipo": "benéfico",
+    "frases": ["a photo of Animalia Arthropoda Insecta Neuroptera Chrysopidae", "a photo of Chrysopidae", "a photo of a green lacewing with transparent wings"],
+    "guia": {
+      "reconhecer": "Adulto verde-claro com asas transparentes rendadas. A larva carrega restos nas costas. Os ovos ficam na ponta de um fio.",
+      "danos": "Não causa danos: a larva come pulgões, ovos e lagartas pequenas.",
+      "quando": "Presente onde há presas; adultos ativos à noite.",
+      "manejo": "Preserve e prefira produtos seletivos quando o controle for necessário."
+    }
+  },
+  {
+    "id": "tesourinha", "nome": "Tesourinha", "cientifico": "Doru luteipes", "tipo": "benéfico",
+    "frases": ["a photo of Animalia Arthropoda Insecta Dermaptera Forficulidae Doru luteipes", "a photo of Doru luteipes", "a photo of an earwig with pincers"],
+    "guia": {
+      "reconhecer": "Inseto alongado com uma pinça no fim do corpo, abrigado no cartucho e nas bainhas.",
+      "danos": "Não causa danos: come ovos e lagartas pequenas, além de pulgões.",
+      "quando": "Mais comum em períodos úmidos.",
+      "manejo": "Preserve. É inofensiva para as pessoas."
+    }
+  },
+  {
+    "id": "cana-sadia", "nome": "Cana sadia", "cientifico": "Saccharum officinarum", "tipo": "controle",
+    "frases": ["a photo of Plantae Tracheophyta Liliopsida Poales Poaceae Saccharum officinarum", "a healthy green sugarcane leaf"],
+    "guia": null
+  },
+  {
+    "id": "sem-alvo", "nome": "Sem praga ou cana na foto", "cientifico": null, "tipo": "controle",
+    "frases": ["a photo of bare soil", "a photo of a person", "a photo of a room interior"],
+    "guia": null
+  }
+]

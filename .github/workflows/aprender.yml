@@ -1,0 +1,42 @@
+# Reajusta o modelo com as confirmações dos usuários e abre um pull request com o novo classes.json.
+# Requer: secret FEEDBACK_ADMIN_KEY e, em Settings → Actions → General,
+# "Allow GitHub Actions to create and approve pull requests".
+name: Aprender com as confirmações
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: URL do app publicado
+        default: https://identificarpraga.vercel.app
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  aprender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: services/aprendizado/requirements.txt
+      - run: pip install -r services/aprendizado/requirements.txt
+      - run: python services/aprendizado/aprender.py --aprender --url "$APP_URL"
+        env:
+          APP_URL: ${{ inputs.url }}
+          FEEDBACK_ADMIN_KEY: ${{ secrets.FEEDBACK_ADMIN_KEY }}
+      - name: Abrir pull request se o modelo melhorou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          arquivo=services/catalogo/data/classes.json
+          if git diff --quiet -- "$arquivo"; then echo "Sem mudanças."; exit 0; fi
+          ramo="aprendizado-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$ramo"
+          git commit -m "Atualiza vetores com as confirmações dos usuários" -- "$arquivo"
+          git push origin "$ramo"
+          gh pr create --head "$ramo" --title "Aprendizado: novo classes.json" --body "Gerado por aprender.py. Teste no preview da Vercel antes de aprovar."

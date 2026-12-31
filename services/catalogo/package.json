@@ -1,0 +1,9 @@
+{
+  "name": "identificarpraga-catalogo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "hono": "^4.0.0"
+  }
+}
