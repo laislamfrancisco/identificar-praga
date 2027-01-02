@@ -41,7 +41,7 @@
   },
   {
     "id": "bicudo-da-cana", "nome": "Bicudo-da-cana", "cientifico": "Sphenophorus levis", "tipo": "praga",
-    "frases": ["a photo of Animalia Arthropoda Insecta Coleoptera Curculionidae Sphenophorus levis", "a photo of Sphenophorus levis", "a photo of a brown billbug weevil with a long snout", "a photo of a legless white weevil grub in the base of a sugarcane stalk"],
+    "frases": ["a photo of Animalia Arthropoda Insecta Coleoptera Curculionidae Sphenophorus levis", "a photo of Sphenophorus levis", "a photo of a brown billbug weevil with a long snout", "a photo of a legless white weevil grub in the base of a sugarcane stalk", "a photo of Sphenophorus", "a photo of Animalia Arthropoda Insecta Coleoptera Curculionidae Sphenophorus", "a photo of a grayish brown billbug covered in soil"],
     "guia": {
       "reconhecer": "Besouro marrom com bico curvo e manchas escuras no dorso; finge de morto ao ser tocado. A larva é branca, sem pernas, com cabeça marrom, dentro do rizoma.",
       "danos": "Galerias com serragem fina na base, perfilhos secos que se soltam com facilidade e falhas na soqueira.",
@@ -322,16 +322,17 @@
   {
     "id": "metamasius",
     "nome": "Metamasius",
-    "cientifico": "Metamasius Hemipterus",
+    "cientifico": "Metamasius hemipterus",
     "tipo": "praga",
     "frases": [
-      "a photo of Metamasius Hemipterus"
+      "a photo of Animalia Arthropoda Insecta Coleoptera Curculionidae Metamasius hemipterus",
+      "a photo of Metamasius hemipterus"
     ],
     "guia": {
-      "reconhecer": "Guia em elaboração. Consulte um engenheiro agrônomo.",
-      "danos": "Guia em elaboração. Consulte um engenheiro agrônomo.",
-      "quando": "Guia em elaboração. Consulte um engenheiro agrônomo.",
-      "manejo": "Guia em elaboração. Consulte um engenheiro agrônomo."
+      "reconhecer": "Besouro de bico longo e curvo, alaranjado a marrom-avermelhado, com manchas pretas de tamanho variável. A larva é branca, sem pernas, e fica dentro do colmo. O bicudo-da-cana (Sphenophorus levis) é mais escuro e opaco e ataca a base da touceira.",
+      "danos": "As larvas abrem galerias no colmo, que pode fermentar, apodrecer e quebrar. Costuma entrar por ferimentos, rachaduras e furos de outras pragas.",
+      "quando": "Fique atento o ano todo, principalmente onde há colmos feridos, rachados ou caídos e restos de cana em fermentação.",
+      "manejo": "Evite ferimentos nos colmos, controle a broca e não deixe cana cortada ou restos fermentando na área. Iscas de cana ajudam a monitorar os adultos. Confirme a espécie antes de decidir o controle."
     }
   }
 ]
