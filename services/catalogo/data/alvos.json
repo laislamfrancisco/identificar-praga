@@ -318,5 +318,20 @@
     "id": "sem-alvo", "nome": "Sem praga ou cana na foto", "cientifico": null, "tipo": "controle",
     "frases": ["a photo of bare soil", "a photo of a person", "a photo of a room interior"],
     "guia": null
+  },
+  {
+    "id": "metamasius",
+    "nome": "Metamasius",
+    "cientifico": "Metamasius Hemipterus",
+    "tipo": "praga",
+    "frases": [
+      "a photo of Metamasius Hemipterus"
+    ],
+    "guia": {
+      "reconhecer": "Guia em elaboração. Consulte um engenheiro agrônomo.",
+      "danos": "Guia em elaboração. Consulte um engenheiro agrônomo.",
+      "quando": "Guia em elaboração. Consulte um engenheiro agrônomo.",
+      "manejo": "Guia em elaboração. Consulte um engenheiro agrônomo."
+    }
   }
 ]
