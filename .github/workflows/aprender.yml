@@ -1,4 +1,5 @@
 # Reajusta o modelo com as confirmações dos usuários e abre um pull request com o novo classes.json.
+# Para incluir uma espécie enviada como "Outra", preencha nova_especie, cientifico e tipo.
 # Requer: secret FEEDBACK_ADMIN_KEY e, em Settings → Actions → General,
 # "Allow GitHub Actions to create and approve pull requests".
 name: Aprender com as confirmações
@@ -8,6 +9,17 @@ on:
       url:
         description: URL do app publicado
         default: https://identificarpraga.vercel.app
+      nova_especie:
+        description: "Espécie nova (opcional): nome popular, igual ao digitado em Outra no app"
+        default: ""
+      cientifico:
+        description: "Nome científico da espécie nova"
+        default: ""
+      tipo:
+        description: "Tipo da espécie nova"
+        type: choice
+        options: [praga, doença, benéfico]
+        default: praga
 permissions:
   contents: write
   pull-requests: write
@@ -47,21 +59,24 @@ jobs:
           cache-dependency-path: services/aprendizado/requirements.txt
       - run: pip install -r services/aprendizado/requirements.txt
         if: steps.conferir.outputs.total >= 10
-      - run: python services/aprendizado/aprender.py --aprender --url "$APP_URL"
+      - run: python services/aprendizado/aprender.py --aprender --url "$APP_URL" --nova-especie "$NOVA_ESPECIE" --cientifico "$CIENTIFICO" --tipo "$TIPO"
         if: steps.conferir.outputs.total >= 10
         env:
+          NOVA_ESPECIE: ${{ inputs.nova_especie }}
+          CIENTIFICO: ${{ inputs.cientifico }}
+          TIPO: ${{ inputs.tipo }}
           FEEDBACK_ADMIN_KEY: ${{ secrets.FEEDBACK_ADMIN_KEY }}
-      - name: Abrir pull request se o modelo melhorou
+      - name: Abrir pull request se o modelo mudou
         if: steps.conferir.outputs.total >= 10
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          arquivo=services/catalogo/data/classes.json
-          if git diff --quiet -- "$arquivo"; then echo "Sem mudanças."; exit 0; fi
+          dados=services/catalogo/data
+          if git diff --quiet -- "$dados"; then echo "::notice::O modelo não mudou e nenhum pull request foi aberto. Se as fotos são de uma espécie fora da lista, preencha nova_especie."; exit 0; fi
           ramo="aprendizado-${{ github.run_id }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$ramo"
-          git commit -m "Atualiza vetores com as confirmações dos usuários" -- "$arquivo"
+          git commit -m "Atualiza vetores com as confirmações dos usuários" -- "$dados"
           git push origin "$ramo"
-          gh pr create --head "$ramo" --title "Aprendizado: novo classes.json" --body "Gerado por aprender.py. Teste no preview da Vercel antes de aprovar."
+          gh pr create --head "$ramo" --title "Aprendizado: novos vetores" --body "Gerado por aprender.py. Teste no preview da Vercel antes de aprovar. Se houver espécie nova, complete o guia dela em alvos.json. O app só muda depois do merge."

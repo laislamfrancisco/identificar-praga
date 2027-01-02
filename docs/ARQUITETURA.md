@@ -54,7 +54,7 @@ Fotos de campo confirmadas pelo app são a melhor forma de melhorar esses pontos
 
 ## Aprendizado (`services/aprendizado/aprender.py`)
 
-Ajusta os vetores dos alvos com as fotos confirmadas, mantendo-os próximos dos vetores de texto. O novo `classes.json` só é gravado se a validação cruzada (5 partes) superar a versão só com texto. As respostas "Outra" são sugestões de novos alvos e só aparecem ao rodar no computador, porque o log do GitHub Actions é público.
+Ajusta os vetores dos alvos com as fotos confirmadas, mantendo-os próximos dos vetores de texto. O novo `classes.json` só é gravado se a validação cruzada (5 partes) superar a versão só com texto. As respostas "Outra" são sugestões de novos alvos e só aparecem ao rodar no computador, porque o log do GitHub Actions é público. Elas passam a valer como exemplos quando o nome digitado corresponde ao nome, nome científico ou id de um alvo cadastrado. Com `--nova-especie`, o alvo é cadastrado na mesma execução e entra no catálogo mesmo que o ajuste não supere a versão só com texto.
 
 As respostas são anônimas e podem estar erradas: revise o pull request antes de aprovar.
 

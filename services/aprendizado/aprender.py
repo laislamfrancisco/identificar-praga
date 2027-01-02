@@ -8,12 +8,16 @@ Uso:
   pip install -r requirements.txt
   python aprender.py              # só texto (zero-shot)
   python aprender.py --aprender   # ajusta com as confirmações dos usuários (precisa de FEEDBACK_ADMIN_KEY)
-Depois: git commit + push do classes.json.
+  python aprender.py --aprender --nova-especie "Gafanhoto" --cientifico "Schistocerca" --tipo praga
+                                  # cadastra a espécie e aproveita as respostas "Outra" com esse nome
+Depois: git commit + push de classes.json (e de alvos.json, se houver espécie nova).
 """
 
 import argparse
 import json
 import os
+import re
+import unicodedata
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -33,8 +37,58 @@ MIN_FOTOS = 10
 ESCALA = 40.0
 CONFIANCA_MINIMA = 0.50
 
+TIPOS = ("praga", "doença", "benéfico")
+GUIA_PENDENTE = "Guia em elaboração. Consulte um engenheiro agrônomo."
 
-def baixar_feedback(ids, url_app, chave):
+
+def slug(texto):
+    """'Percevejo-verde ' e 'percevejo verde' -> 'percevejo-verde' (mesmo formato dos ids)."""
+    sem_acento = unicodedata.normalize("NFKD", texto or "").encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", sem_acento.lower()).strip("-")
+
+
+def indice_nomes(alvos):
+    """Nome popular, nome científico ou id -> id: liga as respostas 'Outra' a alvos cadastrados depois."""
+    nomes = {}
+    for a in alvos:
+        for n in (a["id"], a["nome"], a["cientifico"]):
+            if slug(n):
+                nomes.setdefault(slug(n), a["id"])
+    return nomes
+
+
+def cadastrar(alvos, nome, cientifico, tipo):
+    """Inclui a espécie em alvos (na memória). Devolve o novo alvo, ou None se já existir."""
+    nome, cientifico = " ".join(nome.split()), " ".join((cientifico or "").split())
+    novo_id = slug(nome)
+    if not novo_id or novo_id == "outra" or len(novo_id) > 60:
+        raise SystemExit("Nome da nova espécie inválido.")
+    if not cientifico:
+        raise SystemExit("Informe o nome científico da nova espécie: é por ele que o modelo a reconhece.")
+    nomes = indice_nomes(alvos)
+    existente = nomes.get(novo_id) or nomes.get(slug(cientifico))
+    if existente:
+        print(f"Espécie já cadastrada: {existente}")
+        return None
+    novo = {
+        "id": novo_id, "nome": nome, "cientifico": cientifico, "tipo": tipo,
+        "frases": [f"a photo of {cientifico}"],
+        "guia": {c: GUIA_PENDENTE for c in ("reconhecer", "danos", "quando", "manejo")},
+    }
+    alvos.append(novo)
+    return novo
+
+
+def gravar_novo_alvo(caminho, novo):
+    """Acrescenta no fim de alvos.json sem reformatar o resto do arquivo."""
+    with open(caminho, encoding="utf-8") as f:
+        texto = f.read().rstrip()
+    bloco = "\n".join("  " + linha for linha in json.dumps(novo, ensure_ascii=False, indent=2).splitlines())
+    with open(caminho, "w", encoding="utf-8", newline="\n") as f:
+        f.write(texto[:-1].rstrip() + ",\n" + bloco + "\n]\n")
+
+
+def baixar_feedback(ids, nomes, url_app, chave):
     """Baixa registros + fotos via GET /api/feedback. Devolve [(caminho, idx_classe)] e Counter dos 'outra'."""
     base = url_app.rstrip("/") + "/api/feedback"
 
@@ -58,6 +112,8 @@ def baixar_feedback(ids, url_app, chave):
             with open(nome_local, "w", encoding="utf-8") as f:
                 json.dump(reg, f, ensure_ascii=False)
         correto = reg.get("correto")
+        if correto == "outra":
+            correto = nomes.get(slug(reg.get("outro")), "outra")   # a espécie pode ter sido cadastrada depois
         if correto == "outra":
             outros[(reg.get("outro") or "?").strip().lower()] += 1
             continue
@@ -102,8 +158,15 @@ def acuracia(W, X, y):
     return float(((X @ W.T).argmax(1) == y).float().mean())
 
 
-def aprender(modelo, preprocess, W0, ids, url_app, chave):
-    exemplos, outros = baixar_feedback(ids, url_app, chave)
+def aprender(modelo, preprocess, W0, ids, nomes, url_app, chave, novo_id=None):
+    exemplos, outros = baixar_feedback(ids, nomes, url_app, chave)
+    if novo_id:
+        n = sum(ids[k] == novo_id for _, k in exemplos)
+        print(f"Fotos ligadas à nova espécie {novo_id}: {n}")
+        if n == 0:
+            print("::warning::Nenhuma resposta 'Outra' tem esse nome. Use o nome popular igual ao digitado no app.")
+    if outros:
+        print(f"{sum(outros.values())} fotos 'Outra' sem espécie cadastrada não foram usadas. Para incluí-las, informe a nova espécie.")
     # No GitHub Actions o log é público: o texto digitado pelos usuários não pode aparecer
     if outros and not os.environ.get("GITHUB_ACTIONS"):
         print("Respostas 'outra' (candidatas a novos alvos em alvos.json):")
@@ -131,7 +194,7 @@ def aprender(modelo, preprocess, W0, ids, url_app, chave):
             certos += acuracia(treinar(W0, X[tr], y[tr], lam), X[val], y[val]) * len(val)
         cv = certos / len(y)
         print(f"  lam={lam:<6} acurácia (validação cruzada): {cv:.0%}")
-        if cv > melhor[0]:
+        if cv > melhor[0] + 1e-6:   # empate não é ganho (arredondamento de float)
             melhor = (cv, lam)
 
     print(f"Zero-shot nas mesmas fotos: {zero:.0%}")
@@ -156,13 +219,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--aprender", action="store_true", help="Ajusta os vetores com as fotos confirmadas no app")
     ap.add_argument("--url", default="https://identificarpraga.vercel.app", help="URL do app publicado")
+    ap.add_argument("--nova-especie", default="", help="Nome popular, igual ao digitado em 'Outra' no app")
+    ap.add_argument("--cientifico", default="", help="Nome científico da nova espécie")
+    ap.add_argument("--tipo", default="praga", choices=TIPOS, help="Tipo da nova espécie")
     args = ap.parse_args()
     chave = os.environ.get("FEEDBACK_ADMIN_KEY")
     if args.aprender and not chave:
         raise SystemExit("Defina FEEDBACK_ADMIN_KEY (a mesma configurada na Vercel).")
 
-    with open(os.path.join(CATALOGO, "alvos.json"), encoding="utf-8") as f:
+    arq_alvos, saida = os.path.join(CATALOGO, "alvos.json"), os.path.join(CATALOGO, "classes.json")
+    with open(arq_alvos, encoding="utf-8") as f:
         alvos = json.load(f)
+    novo = cadastrar(alvos, args.nova_especie, args.cientifico, args.tipo) if args.nova_especie.strip() else None
     ids = [a["id"] for a in alvos]
     if len(set(ids)) != len(ids):
         raise SystemExit("Ids repetidos em alvos.json.")
@@ -174,11 +242,19 @@ def main():
 
     versao = f"cana zero-shot {date.today():%Y-%m-%d}"
     if args.aprender:
-        embs, ajustada = aprender(modelo, preprocess, embs, ids, args.url, chave)
-        if ajustada is None:
+        embs, ajustada = aprender(modelo, preprocess, embs, ids, indice_nomes(alvos), args.url, chave, novo and novo["id"])
+        if ajustada:
+            versao = f"cana {ajustada}"
+        elif novo:
+            # Sem ganho no ajuste: a espécie nova entra pelo texto e as demais mantêm os vetores publicados
+            with open(saida, encoding="utf-8") as f:
+                atual = json.load(f)
+            publicados = {c["id"]: c["emb"] for c in atual["classes"]}
+            embs = torch.stack([torch.tensor(publicados[i]) if i in publicados else embs[k] for k, i in enumerate(ids)])
+            versao = f"{atual['versao'].split(' + ')[0]} + {novo['id']} {date.today():%Y-%m-%d}"
+        else:
             print("classes.json não foi alterado.")
             return
-        versao = f"cana {ajustada}"
 
     dados = {
         "modelo": "imageomics/bioclip",
@@ -193,7 +269,8 @@ def main():
             "emb": [round(float(v), 6) for v in embs[i]],
         } for i, a in enumerate(alvos)],
     }
-    saida = os.path.join(CATALOGO, "classes.json")
+    if novo:
+        gravar_novo_alvo(arq_alvos, novo)
     with open(saida, "w", encoding="utf-8", newline="\n") as f:
         json.dump(dados, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Pronto: {len(alvos)} alvos em {os.path.normpath(saida)}")
